@@ -16,6 +16,8 @@ def check(text):
     text.encode("utf-8")
     if not text.strip():
         sys.exit("entry must not be only whitespace")
+    if "\n" in text or "\r" in text:
+        sys.exit("entry must be a single line")
 
 
 def run():
