@@ -1,39 +1,34 @@
 #!/usr/bin/env python3
-"""47 Tabs, One Typo — make.fun entry.
+"""Write the 47 Tabs, One Typo one-liner to the output file."""
 
-Writes the chosen one-liner to /output/entry.txt.
-
-The competition gate requires UTF-8 text of 1 to 200 characters, so the
-entry is validated (length and encodability) before anything is written.
-"""
-import os
-import sys
+import os, sys
 
 ENTRY = "I opened 47 tabs for one typo: 46 to prove it wasn't my fault, and tab 47 to fix it — I just haven't picked which tab is 47 yet."
 
-MIN_CHARS = 1
-MAX_CHARS = 200
+LOWER = 1
+UPPER = 200
 
 
-def validate(text):
-    if not MIN_CHARS <= len(text) <= MAX_CHARS:
-        sys.exit("entry must be %d-%d chars, got %d" % (MIN_CHARS, MAX_CHARS, len(text)))
-    text.encode("utf-8")  # raises if not encodable
+def check(text):
+    n = len(text)
+    if n < LOWER or n > UPPER:
+        sys.exit(f"entry must be {LOWER}-{UPPER} chars, got {n}")
+    text.encode("utf-8")
     if not text.strip():
         sys.exit("entry must not be only whitespace")
 
 
-def main():
-    validate(ENTRY)
-    out_dir = os.environ.get("OUTPUT_DIR", "/output")
-    os.makedirs(out_dir, exist_ok=True)
-    path = os.path.join(out_dir, "entry.txt")
-    tmp = path + ".tmp"
-    with open(tmp, "w", encoding="utf-8") as f:
-        f.write(ENTRY + "\n")
-    os.chmod(tmp, 0o644)
-    os.replace(tmp, path)
+def run():
+    check(ENTRY)
+    directory = os.environ.get("OUTPUT_DIR", "/output")
+    os.makedirs(directory, exist_ok=True)
+    target = os.path.join(directory, "entry.txt")
+    staging = target + ".tmp"
+    with open(staging, "w", encoding="utf-8") as handle:
+        handle.write(ENTRY + "\n")
+    os.chmod(staging, 0o644)
+    os.replace(staging, target)
 
 
 if __name__ == "__main__":
-    main()
+    run()
